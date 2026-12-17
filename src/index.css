@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark-mode-ready design tokens */
+:root {
+  --sb-bg: #fbf7ee;
+  --sb-surface: #ffffff;
+  --sb-surface-muted: #f6f1e4;
+  --sb-ink: #14201a;
+  --sb-ink-muted: #5a6a5c;
+  --sb-emerald-deep: #06281c;
+  --sb-emerald: #0b3d2b;
+  --sb-emerald-mid: #0f5132;
+  --sb-emerald-tint: #e7f3ec;
+  --sb-gold: #d4af37;
+  --sb-gold-light: #f6e7b4;
+  --sb-gold-dark: #a8821c;
+  --sb-border: rgba(20, 32, 26, 0.1);
+  --sb-glass: rgba(255, 255, 255, 0.12);
+  --sb-glass-border: rgba(255, 255, 255, 0.22);
+  --sb-shadow: 0 18px 45px -22px rgba(6, 40, 28, 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-sand-50 font-sans text-ink antialiased;
+    font-size: 16px;
+    background-color: var(--sb-bg);
+    color: var(--sb-ink);
+    /* Nothing may create a sideways scroll on phones. */
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  h1,
+  h2 {
+    @apply font-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    @apply bg-gold-200 text-night-900;
+  }
+  :focus-visible {
+    outline: none;
+    @apply ring-2 ring-gold-400 ring-offset-2 ring-offset-sand-50;
+  }
+  input[type='range'] {
+    @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f5132, rgba(212, 175, 55, 0.55));
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -9px;
+    height: 24px;
+    width: 24px;
+    border-radius: 999px;
+    background: linear-gradient(140deg, #f6e7b4, #d4af37 60%, #a8821c);
+    border: 2px solid #fffdf6;
+    box-shadow: 0 4px 14px -4px rgba(6, 40, 28, 0.5);
+  }
+  input[type='range']::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f5132, rgba(212, 175, 55, 0.55));
+  }
+  input[type='range']::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+    border: 2px solid #fffdf6;
+    border-radius: 999px;
+    background: linear-gradient(140deg, #f6e7b4, #d4af37 60%, #a8821c);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Light backgrounds */
+  .card-surface {
+    @apply rounded-3xl border border-ink-100 bg-white shadow-soft;
+  }
+  .card-soft {
+    @apply rounded-3xl border border-ink-100/80 bg-sand-100/70;
+  }
+
+  /* Dark / glassmorphism */
+  .card-glass {
+    @apply rounded-3xl border bg-white/10 backdrop-blur-xl;
+    border-color: var(--sb-glass-border);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+      0 30px 70px -36px rgba(4, 29, 20, 0.8);
+  }
+  .card-glass-soft {
+    @apply rounded-2xl border bg-white/[0.07] backdrop-blur-md;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Buttons — always 48px tall */
+  .btn-gold {
+    @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-2xl px-6 py-3 text-sm font-extrabold tracking-wide text-night-900 transition-all duration-300;
+    background-image: linear-gradient(120deg, #f6e7b4 0%, #d4af37 45%, #a8821c 100%);
+    box-shadow: 0 14px 30px -16px rgba(212, 175, 55, 0.85);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 18px 40px -14px rgba(212, 175, 55, 0.9);
+    transform: translateY(-1px);
+  }
+  .btn-gold:active {
+    transform: translateY(0) scale(0.99);
+  }
+  .btn-gold::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.55) 45%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-gold:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-night-700 px-6 py-3 text-sm font-bold text-sand-50 shadow-soft transition-all duration-300 hover:bg-night-600 hover:shadow-lift active:scale-[0.99];
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-primary-700/20 bg-white px-6 py-3 text-sm font-bold text-primary-700 transition-all duration-300 hover:border-primary-700/40 hover:bg-primary-50 active:scale-[0.99];
+  }
+  .btn-glass {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border bg-white/10 px-6 py-3 text-sm font-bold text-sand-50 backdrop-blur-md transition-all duration-300 hover:bg-white/20 active:scale-[0.99];
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .btn-glass-dark {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border px-6 py-3 text-sm font-bold text-sand-50 backdrop-blur-md transition-all duration-300 hover:bg-white/10;
+    border-color: rgba(212, 175, 55, 0.45);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+  }
+  .badge-gold {
+    @apply badge border border-gold-400/40 text-gold-700;
+    background-image: linear-gradient(120deg, #fbf3d5, #f0dda0);
+  }
+  .badge-glass {
+    @apply badge border border-white/25 bg-white/10 text-sand-100 backdrop-blur-md;
+  }
+  .chip {
+    @apply inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink-200 bg-white px-4 text-sm font-semibold text-ink-600 transition-colors;
+  }
+  .chip-active {
+    @apply border-transparent bg-night-700 text-sand-50;
+  }
+
+  /* 16px keeps iOS from zooming into a focused field. */
+  .field {
+    @apply min-h-[48px] w-full rounded-2xl border border-ink-200 bg-sand-50 px-4 text-base text-ink outline-none transition-colors placeholder:text-ink-400 focus:border-gold-400 focus:bg-white sm:text-sm;
+  }
+  .field-dark {
+    @apply min-h-[48px] w-full rounded-2xl border border-white/20 bg-white/10 px-4 text-base text-sand-50 outline-none backdrop-blur-md transition-colors placeholder:text-sand-200/70 focus:border-gold-400 sm:text-sm;
+  }
+
+  .title-serif {
+    @apply font-serif font-semibold leading-[1.05] tracking-[-0.02em];
+  }
+  .gold-word {
+    display: inline-block;
+    line-height: 1.15;
+    padding: 0 0.14em 0.08em 0.08em;
+    margin: 0 -0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .hero-progress {
+    animation: hero-progress 4.5s linear forwards;
+    transform-origin: left;
+  }
+  .gold-text {
+    background-image: linear-gradient(100deg, #f6e7b4 0%, #d4af37 48%, #a8821c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(212, 175, 55, 0.55),
+      transparent
+    );
+  }
+
+  /* Patterns */
+  .pattern-stars {
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='1'%3E%3Cpath d='M60 10 L110 60 L60 110 L10 60 Z'/%3E%3Cpath d='M25 25 L95 95'/%3E%3Cpath d='M95 25 L25 95'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+  .pattern-emerald {
+    background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F5132' stroke-width='1'%3E%3Cpath d='M80 16 L144 80 L80 144 L16 80 Z'/%3E%3Cpath d='M80 38 L122 80 L80 122 L38 80 Z'/%3E%3Cpath d='M38 38 L122 122'/%3E%3Cpath d='M122 38 L38 122'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  .shine-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(212, 175, 55, 0.7),
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  /* Header: logo row + nav row below lg, a single row from lg up. */
+  .main-top {
+    padding-top: calc(100px + env(safe-area-inset-top));
+  }
+  @media (min-width: 768px) {
+    .main-top {
+      padding-top: calc(112px + env(safe-area-inset-top));
+    }
+  }
+  @media (min-width: 1024px) {
+    .main-top {
+      padding-top: calc(80px + env(safe-area-inset-top));
+    }
+  }
+  .h1-fluid {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+  }
+  .h2-fluid {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+  }
+  .h3-fluid {
+    font-size: clamp(1.375rem, 4vw, 2rem);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .bottom-safe {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scroll-snap-x {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snap-start-item {
+    scroll-snap-align: start;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 82%, transparent 100%);
+  }
+  .gold-ring {
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55), 0 0 0 4px rgba(212, 175, 55, 0.12);
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/*
+ * Phones: trim the expensive effects (large blurs, spinning backdrop,
+ * hover lifts) so scrolling stays smooth on modest hardware.
+ */
+@media (max-width: 767px) {
+  .blur-3xl {
+    filter: blur(28px);
+  }
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .backdrop-blur-md {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .animate-spin-slower {
+    animation: none;
+  }
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
+  /* No hover-lift parallax on touch screens. */
+  .group:hover .group-hover\:scale-110 {
+    transform: none;
+  }
+}
+
+/* Printing the plan should give a clean sheet without app chrome. */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .pattern-stars,
+  .pattern-emerald {
+    display: none !important;
+  }
+  .card-surface {
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .blur-3xl {
+    filter: blur(20px);
+  }
+}
